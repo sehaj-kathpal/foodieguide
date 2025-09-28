@@ -1,0 +1,3900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieGuide - Your Smart Food Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary: #4CAF50;
+            --secondary: #FF9800;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --white: #FFFFFF;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --info: #3498DB;
+            --warning: #F1C40F;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        /* Navigation */
+        
+        nav {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3d8b40;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        /* Mobile Menu */
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.9), rgba(255, 152, 0, 0.9)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-hero {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+        }
+        /* Floating elements animation */
+        
+        .floating {
+            position: absolute;
+            opacity: 0.1;
+            animation: floating 8s infinite ease-in-out;
+        }
+        
+        .floating-1 {
+            top: 20%;
+            left: 10%;
+            font-size: 3rem;
+            animation-delay: 0s;
+        }
+        
+        .floating-2 {
+            top: 60%;
+            right: 10%;
+            font-size: 4rem;
+            animation-delay: 2s;
+        }
+        
+        .floating-3 {
+            bottom: 20%;
+            left: 15%;
+            font-size: 2.5rem;
+            animation-delay: 4s;
+        }
+        /* Section Styling */
+        
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+        /* Login Modal */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-login .btn {
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .btn-google {
+            background-color: #db4437;
+            color: var(--white);
+        }
+        
+        .btn-google:hover {
+            background-color: #c23321;
+        }
+        
+        .btn-facebook {
+            background-color: #3b5998;
+            color: var(--white);
+        }
+        
+        .btn-facebook:hover {
+            background-color: #2d4373;
+        }
+        
+        .form-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #7f8c8d;
+        }
+        
+        .form-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        /* Dashboard */
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-subtext {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 5px;
+            width: 0;
+            animation: progressAnimation 1.5s ease forwards;
+        }
+        /* Meal Suggestions */
+        
+        .meal-suggestions {
+            margin-top: 3rem;
+        }
+        
+        .meal-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .meal-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .meal-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .meal-content {
+            padding: 1.5rem;
+        }
+        
+        .meal-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .meal-description {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+        
+        .meal-nutrition {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .nutrition-item {
+            text-align: center;
+        }
+        
+        .nutrition-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .nutrition-label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        /* Meal Planning */
+        
+        .meal-planning {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .planning-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            background-color: var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        .meal-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .plan-day {
+            border: 1px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        
+        .plan-day-header {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .plan-meal {
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .plan-meal-name {
+            font-weight: 500;
+        }
+        
+        .plan-meal-calories {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .add-meal-btn {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px dashed #ddd;
+            background-color: transparent;
+            color: #7f8c8d;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .add-meal-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        /* Nutritional Guidance */
+        
+        .nutrition-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .nutrition-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .nutrition-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nutrition-card-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .nutrition-card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .nutrition-card-body {
+            padding: 1.5rem;
+        }
+        
+        .nutrition-list {
+            list-style: none;
+        }
+        
+        .nutrition-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .nutrition-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .food-search {
+            margin-top: 2rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .search-btn:hover {
+            background-color: #3d8b40;
+        }
+        
+        .food-results {
+            display: none;
+        }
+        
+        .food-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .food-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .food-name {
+            font-weight: 500;
+        }
+        
+        .food-nutrition {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        /* Food Waste Reduction */
+        
+        .waste-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .waste-tip-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .waste-tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .waste-tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background-color: var(--secondary);
+            opacity: 0.1;
+            border-radius: 0 0 0 100px;
+        }
+        
+        .waste-tip-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .waste-tip-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .waste-tip-description {
+            color: #7f8c8d;
+        }
+        
+        .leftover-recipes {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .recipe-card {
+            border: 1px solid #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .recipe-img {
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .recipe-content {
+            padding: 1rem;
+        }
+        
+        .recipe-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .recipe-ingredients {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .expiry-tracker {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .add-expiry-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .expiry-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .expiry-item {
+            border: 1px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .expiry-item.expired {
+            border-color: var(--danger);
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+        
+        .expiry-item.expiring-soon {
+            border-color: var(--warning);
+            background-color: rgba(241, 196, 15, 0.05);
+        }
+        
+        .expiry-item-name {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .expiry-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .expiry-days {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        /* Daily Tracking */
+        
+        .tracking-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ecf0f1;
+            overflow-x: auto;
+        }
+        
+        .tracking-tab {
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .tracking-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tracking-content {
+            display: none;
+        }
+        
+        .tracking-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .meal-log-form {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .meal-type-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .meal-type-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            background-color: var(--white);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .meal-type-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        .food-input-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .food-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .food-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .food-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+        }
+        
+        .food-suggestion-item {
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .food-suggestion-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .nutrition-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: 300px;
+            position: relative;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .habit-tracker {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .habit-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .habit-day {
+            aspect-ratio: 1/1;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            font-size: 0.8rem;
+        }
+        
+        .habit-day.completed {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .habit-day.today {
+            border: 2px solid var(--secondary);
+        }
+        /* Community */
+        
+        .community-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ecf0f1;
+            overflow-x: auto;
+        }
+        
+        .community-tab {
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .community-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .community-content {
+            display: none;
+        }
+        
+        .community-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .forum-posts {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .forum-post {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .forum-post:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+        
+        .post-info {
+            flex: 1;
+        }
+        
+        .post-author {
+            font-weight: 600;
+        }
+        
+        .post-time {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .post-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .post-content {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #7f8c8d;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .post-action:hover {
+            color: var(--primary);
+        }
+        
+        .challenges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .challenge-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .challenge-content {
+            padding: 1.5rem;
+        }
+        
+        .challenge-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .challenge-description {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+        
+        .challenge-progress {
+            margin-bottom: 1rem;
+        }
+        
+        .challenge-progress-bar {
+            height: 8px;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .challenge-progress-value {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .challenge-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .success-stories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .story-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-header {
+            position: relative;
+            height: 200px;
+        }
+        
+        .story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .story-avatar {
+            position: absolute;
+            bottom: -30px;
+            left: 1.5rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            object-fit: cover;
+        }
+        
+        .story-content {
+            padding: 2rem 1.5rem 1.5rem;
+        }
+        
+        .story-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .story-result {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .story-quote {
+            color: #7f8c8d;
+            font-style: italic;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .story-quote::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 2rem;
+            color: var(--secondary);
+            line-height: 1;
+        }
+        /* About Us */
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .about-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .team {
+            margin-bottom: 3rem;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-member {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+        }
+        
+        .member-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .member-position {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .member-social a {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .member-social a:hover {
+            color: var(--primary);
+        }
+        
+        .contact-form {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            transition: var(--transition);
+        }
+        
+        .form-textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .faqs {
+            margin-bottom: 3rem;
+        }
+        
+        .faq-items {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .faq-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: #7f8c8d;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 1.5rem 1.5rem;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        /* AI Assistant */
+        
+        .ai-assistant {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+        
+        .ai-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .ai-toggle:hover {
+            background-color: #3d8b40;
+            transform: scale(1.1);
+        }
+        
+        .ai-chat {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .ai-chat.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .ai-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ai-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .ai-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .ai-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .ai-message {
+            max-width: 80%;
+            padding: 0.8rem;
+            border-radius: 10px;
+            line-height: 1.4;
+        }
+        
+        .ai-message.user {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .ai-message.bot {
+            align-self: flex-start;
+            background-color: #f1f1f1;
+            color: var(--dark);
+        }
+        
+        .ai-input-container {
+            padding: 1rem;
+            border-top: 1px solid #ecf0f1;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .ai-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .ai-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .ai-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .ai-send:hover {
+            background-color: #3d8b40;
+        }
+        /* Animations */
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes floating {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        @keyframes progressAnimation {
+            from {
+                width: 0;
+            }
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-hero {
+                width: 100%;
+                max-width: 300px;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+            .ai-chat {
+                width: 300px;
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 3rem 5%;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .ai-assistant {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            .ai-chat {
+                width: calc(100vw - 2rem);
+                right: 1rem;
+            }
+        }
+        /* Notification */
+        
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+        
+        .notification.success .notification-icon {
+            color: var(--success);
+        }
+        
+        .notification.error .notification-icon {
+            color: var(--danger);
+        }
+        
+        .notification.warning .notification-icon {
+            color: var(--warning);
+        }
+        
+        .notification.info .notification-icon {
+            color: var(--info);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .notification-message {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .notification-close {
+            background: none;
+            border: none;
+            color: #7f8c8d;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> FoodieGuide
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#meal-planning">Meal Planning</a></li>
+                <li><a href="#nutrition">Nutrition</a></li>
+                <li><a href="#waste-reduction">Waste Reduction</a></li>
+                <li><a href="#tracking">Tracking</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" onclick="openModal('login-modal')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('signup-modal')">Sign Up</button>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating floating-1">
+            <i class="fas fa-apple-alt"></i>
+        </div>
+        <div class="floating floating-2">
+            <i class="fas fa-carrot"></i>
+        </div>
+        <div class="floating floating-3">
+            <i class="fas fa-bread-slice"></i>
+        </div>
+        <div class="hero-content">
+            <h1>Your Smart Foodie Partner for Healthy Living</h1>
+            <p>Track, plan, and optimize your nutrition with AI-powered insights</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-hero" onclick="openModal('signup-modal')">
+                    <i class="fas fa-rocket"></i> Get Started
+                </button>
+                <button class="btn btn-secondary btn-hero" onclick="openModal('login-modal')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard">
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-subtitle">Your personalized nutrition overview and daily insights</p>
+
+        <div class="dashboard">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-title">Today's Calories</div>
+                    <div class="card-icon"><i class="fas fa-fire"></i></div>
+                </div>
+                <div class="card-value">1,850</div>
+                <div class="card-subtext">Goal: 2,200 cal</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 84%;"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-title">Protein</div>
+                    <div class="card-icon"><i class="fas fa-drumstick-bite"></i></div>
+                </div>
+                <div class="card-value">98g</div>
+                <div class="card-subtext">Goal: 120g</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 82%;"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-title">Carbs</div>
+                    <div class="card-icon"><i class="fas fa-bread-slice"></i></div>
+                </div>
+                <div class="card-value">210g</div>
+                <div class="card-subtext">Goal: 275g</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 76%;"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-title">Fat</div>
+                    <div class="card-icon"><i class="fas fa-cheese"></i></div>
+                </div>
+                <div class="card-value">65g</div>
+                <div class="card-subtext">Goal: 73g</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 89%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="meal-suggestions">
+            <h3 class="section-title">Today's Meal Suggestions</h3>
+            <div class="meal-cards">
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1533134486753-c833f0ed4866?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Breakfast" class="meal-img">
+                    <div class="meal-content">
+                        <h3 class="meal-title">Protein Pancakes</h3>
+                        <p class="meal-description">High protein breakfast to fuel your morning</p>
+                        <div class="meal-nutrition">
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">420</div>
+                                <div class="nutrition-label">Calories</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">32g</div>
+                                <div class="nutrition-label">Protein</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">45g</div>
+                                <div class="nutrition-label">Carbs</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">12g</div>
+                                <div class="nutrition-label">Fat</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Meal Plan</button>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Lunch" class="meal-img">
+                    <div class="meal-content">
+                        <h3 class="meal-title">Grilled Chicken Salad</h3>
+                        <p class="meal-description">Fresh and nutritious lunch option</p>
+                        <div class="meal-nutrition">
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">380</div>
+                                <div class="nutrition-label">Calories</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">35g</div>
+                                <div class="nutrition-label">Protein</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">18g</div>
+                                <div class="nutrition-label">Carbs</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">18g</div>
+                                <div class="nutrition-label">Fat</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Meal Plan</button>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Dinner" class="meal-img">
+                    <div class="meal-content">
+                        <h3 class="meal-title">Salmon with Quinoa</h3>
+                        <p class="meal-description">Omega-3 rich dinner for recovery</p>
+                        <div class="meal-nutrition">
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">520</div>
+                                <div class="nutrition-label">Calories</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">38g</div>
+                                <div class="nutrition-label">Protein</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">42g</div>
+                                <div class="nutrition-label">Carbs</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">22g</div>
+                                <div class="nutrition-label">Fat</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Meal Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card" style="margin-top: 3rem;">
+            <div class="card-header">
+                <div class="card-title">Weekly Progress</div>
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            </div>
+            <div class="card-value" style="font-size: 1.5rem;">1.2 lbs lost</div>
+            <div class="card-subtext">Keep up the great work!</div>
+            <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Mon</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">-0.2</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Tue</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">+0.1</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Wed</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">-0.4</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Thu</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">-0.3</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Fri</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">-0.2</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Sat</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">+0.1</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-weight: 600;">Sun</div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">-0.3</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meal Planning Section -->
+    <section id="meal-planning">
+        <h2 class="section-title">Smart Meal Planning</h2>
+        <p class="section-subtitle">Create personalized meal plans based on your goals and preferences</p>
+
+        <div class="meal-planning">
+            <h3 style="margin-bottom: 1rem;">Customize Your Meal Plan</h3>
+            <div class="planning-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="veg">Vegetarian</button>
+                <button class="filter-btn" data-filter="vegan">Vegan</button>
+                <button class="filter-btn" data-filter="keto">Keto</button>
+                <button class="filter-btn" data-filter="paleo">Paleo</button>
+                <button class="filter-btn" data-filter="high-protein">High Protein</button>
+                <button class="filter-btn" data-filter="low-carb">Low Carb</button>
+            </div>
+
+            <div class="meal-plan-grid">
+                <div class="plan-day">
+                    <div class="plan-day-header">
+                        <span>Monday</span>
+                        <span>2,150 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Breakfast: Oatmeal with Berries</span>
+                        <span class="plan-meal-calories">320 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Lunch: Chicken Salad</span>
+                        <span class="plan-meal-calories">420 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Greek Yogurt</span>
+                        <span class="plan-meal-calories">180 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Dinner: Salmon & Veggies</span>
+                        <span class="plan-meal-calories">520 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Protein Shake</span>
+                        <span class="plan-meal-calories">210 cal</span>
+                    </div>
+                    <button class="add-meal-btn">
+                        <i class="fas fa-plus"></i> Add Meal
+                    </button>
+                </div>
+
+                <div class="plan-day">
+                    <div class="plan-day-header">
+                        <span>Tuesday</span>
+                        <span>2,200 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Breakfast: Protein Pancakes</span>
+                        <span class="plan-meal-calories">420 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Lunch: Turkey Wrap</span>
+                        <span class="plan-meal-calories">380 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Apple & Almonds</span>
+                        <span class="plan-meal-calories">220 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Dinner: Lean Beef & Sweet Potato</span>
+                        <span class="plan-meal-calories">580 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Cottage Cheese</span>
+                        <span class="plan-meal-calories">160 cal</span>
+                    </div>
+                    <button class="add-meal-btn">
+                        <i class="fas fa-plus"></i> Add Meal
+                    </button>
+                </div>
+
+                <div class="plan-day">
+                    <div class="plan-day-header">
+                        <span>Wednesday</span>
+                        <span>2,180 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Breakfast: Avocado Toast</span>
+                        <span class="plan-meal-calories">350 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Lunch: Tuna Salad</span>
+                        <span class="plan-meal-calories">400 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Protein Bar</span>
+                        <span class="plan-meal-calories">200 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Dinner: Chicken Stir-fry</span>
+                        <span class="plan-meal-calories">550 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Banana</span>
+                        <span class="plan-meal-calories">120 cal</span>
+                    </div>
+                    <button class="add-meal-btn">
+                        <i class="fas fa-plus"></i> Add Meal
+                    </button>
+                </div>
+
+                <div class="plan-day">
+                    <div class="plan-day-header">
+                        <span>Thursday</span>
+                        <span>2,250 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Breakfast: Smoothie Bowl</span>
+                        <span class="plan-meal-calories">380 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Lunch: Quinoa Bowl</span>
+                        <span class="plan-meal-calories">450 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Hard Boiled Eggs</span>
+                        <span class="plan-meal-calories">170 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Dinner: Pork Chops & Rice</span>
+                        <span class="plan-meal-calories">600 cal</span>
+                    </div>
+                    <div class="plan-meal">
+                        <span class="plan-meal-name">Snack: Dark Chocolate</span>
+                        <span class="plan-meal-calories">150 cal</span>
+                    </div>
+                    <button class="add-meal-btn">
+                        <i class="fas fa-plus"></i> Add Meal
+                    </button>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-primary">
+                    <i class="fas fa-file-pdf"></i> Export as PDF
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-file-excel"></i> Export as Excel
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-shopping-cart"></i> Generate Shopping List
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutritional Guidance Section -->
+    <section id="nutrition">
+        <h2 class="section-title">Nutritional Guidance</h2>
+        <p class="section-subtitle">Learn about nutrients and make informed food choices</p>
+
+        <div class="nutrition-cards">
+            <div class="nutrition-card">
+                <div class="nutrition-card-header">
+                    <h3 class="nutrition-card-title">Macronutrients</h3>
+                </div>
+                <div class="nutrition-card-body">
+                    <ul class="nutrition-list">
+                        <li>
+                            <span>Protein</span>
+                            <span>4 calories per gram</span>
+                        </li>
+                        <li>
+                            <span>Carbohydrates</span>
+                            <span>4 calories per gram</span>
+                        </li>
+                        <li>
+                            <span>Fat</span>
+                            <span>9 calories per gram</span>
+                        </li>
+                        <li>
+                            <span>Alcohol</span>
+                            <span>7 calories per gram</span>
+                        </li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">
+                        Macronutrients provide energy and are needed in large amounts. Balance is key for optimal health and performance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="nutrition-card">
+                <div class="nutrition-card-header" style="background-color: var(--secondary);">
+                    <h3 class="nutrition-card-title">Micronutrients</h3>
+                </div>
+                <div class="nutrition-card-body">
+                    <ul class="nutrition-list">
+                        <li>
+                            <span>Vitamins</span>
+                            <span>A, C, D, E, K, B-complex</span>
+                        </li>
+                        <li>
+                            <span>Minerals</span>
+                            <span>Calcium, Iron, Zinc, Magnesium</span>
+                        </li>
+                        <li>
+                            <span>Antioxidants</span>
+                            <span>Fight free radicals</span>
+                        </li>
+                        <li>
+                            <span>Phytochemicals</span>
+                            <span>Plant compounds with benefits</span>
+                        </li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">
+                        Micronutrients are essential for body functions but needed in smaller amounts. Eat a variety of colorful foods to get them all.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-search">
+            <h3 style="margin-bottom: 1rem;">Know Your Food</h3>
+            <p style="color: #7f8c8d; margin-bottom: 1.5rem;">Search for any food to see its nutritional value</p>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search for a food (e.g., apple, chicken breast, rice)" id="food-search-input">
+                <button class="search-btn" onclick="searchFood()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="food-results" id="food-results">
+                <div class="food-result-item">
+                    <div>
+                        <div class="food-name">Apple (medium)</div>
+                        <div class="food-nutrition">95 calories, 0.5g protein, 25g carbs, 0.3g fat</div>
+                    </div>
+                </div>
+                <div class="food-result-item">
+                    <div>
+                        <div class="food-name">Banana (medium)</div>
+                        <div class="food-nutrition">105 calories, 1.3g protein, 27g carbs, 0.4g fat</div>
+                    </div>
+                </div>
+                <div class="food-result-item">
+                    <div>
+                        <div class="food-name">Chicken Breast (100g)</div>
+                        <div class="food-nutrition">165 calories, 31g protein, 0g carbs, 3.6g fat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card" style="margin-top: 3rem;">
+            <div class="card-header">
+                <div class="card-title">Personalized Tips</div>
+                <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+            </div>
+            <div style="padding: 1rem 0;">
+                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <i class="fas fa-check-circle" style="color: var(--success); margin-right: 1rem;"></i>
+                    <div>You're meeting your daily fiber goal! Great job for digestive health.</div>
+                </div>
+                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <i class="fas fa-exclamation-circle" style="color: var(--warning); margin-right: 1rem;"></i>
+                    <div>You need more protein today. Try adding a protein shake or Greek yogurt.</div>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <i class="fas fa-info-circle" style="color: var(--info); margin-right: 1rem;"></i>
+                    <div>Your sodium intake is slightly high. Consider reducing processed foods.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Waste Reduction Section -->
+    <section id="waste-reduction">
+        <h2 class="section-title">Food Waste Reduction</h2>
+        <p class="section-subtitle">Tips and tools to minimize food waste and save money</p>
+
+        <div class="waste-tips">
+            <div class="waste-tip-card">
+                <div class="waste-tip-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <h3 class="waste-tip-title">Proper Storage</h3>
+                <p class="waste-tip-description">Store fruits and vegetables separately to prevent premature ripening. Keep herbs in a glass of water like flowers.</p>
+            </div>
+
+            <div class="waste-tip-card">
+                <div class="waste-tip-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3 class="waste-tip-title">First In, First Out</h3>
+                <p class="waste-tip-description">Organize your pantry and fridge so older items are used first. Label items with purchase dates.</p>
+            </div>
+
+            <div class="waste-tip-card">
+                <div class="waste-tip-icon">
+                    <i class="fas fa-cookie-bite"></i>
+                </div>
+                <h3 class="waste-tip-title">Repurpose Leftovers</h3>
+                <p class="waste-tip-description">Transform leftovers into new meals. Yesterday's roasted vegetables become today's soup or frittata.</p>
+            </div>
+
+            <div class="waste-tip-card">
+                <div class="waste-tip-icon">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <h3 class="waste-tip-title">Smart Shopping</h3>
+                <p class="waste-tip-description">Buy only what you need. Make a shopping list and stick to it. Avoid bulk purchases for perishables.</p>
+            </div>
+        </div>
+
+        <div class="leftover-recipes">
+            <h3 style="margin-bottom: 1.5rem;">Recipes Using Leftovers</h3>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Leftover Salad" class="recipe-img">
+                    <div class="recipe-content">
+                        <h4 class="recipe-title">Leftover Veggie Salad</h4>
+                        <p class="recipe-ingredients">Uses: leftover roasted vegetables, grains, greens</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://images.unsplash.com/photo-1587574293340-e1df0ebd230e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Veggie Frittata" class="recipe-img">
+                    <div class="recipe-content">
+                        <h4 class="recipe-title">Veggie Frittata</h4>
+                        <p class="recipe-ingredients">Uses: leftover vegetables, eggs, cheese</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Vegetable Soup" class="recipe-img">
+                    <div class="recipe-content">
+                        <h4 class="recipe-title">Hearty Vegetable Soup</h4>
+                        <p class="recipe-ingredients">Uses: leftover vegetables, broth, beans</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Bread Pudding" class="recipe-img">
+                    <div class="recipe-content">
+                        <h4 class="recipe-title">Bread Pudding</h4>
+                        <p class="recipe-ingredients">Uses: stale bread, eggs, milk, sweetener</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="expiry-tracker">
+            <h3 style="margin-bottom: 1.5rem;">Food Expiry Tracker</h3>
+            <div class="add-expiry-form">
+                <input type="text" class="form-control" placeholder="Food item" id="expiry-item">
+                <input type="date" class="form-control" id="expiry-date">
+                <button class="btn btn-primary" onclick="addExpiryItem()">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            <div class="expiry-list" id="expiry-list">
+                <div class="expiry-item expiring-soon">
+                    <div class="expiry-days">2</div>
+                    <div class="expiry-item-name">Milk</div>
+                    <div class="expiry-date">Expires: May 15, 2023</div>
+                </div>
+                <div class="expiry-item">
+                    <div class="expiry-days">7</div>
+                    <div class="expiry-item-name">Eggs</div>
+                    <div class="expiry-date">Expires: May 20, 2023</div>
+                </div>
+                <div class="expiry-item">
+                    <div class="expiry-days">14</div>
+                    <div class="expiry-item-name">Yogurt</div>
+                    <div class="expiry-date">Expires: May 27, 2023</div>
+                </div>
+                <div class="expiry-item expired">
+                    <div class="expiry-days">-1</div>
+                    <div class="expiry-item-name">Spinach</div>
+                    <div class="expiry-date">Expired: May 12, 2023</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; background-color: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+                <h4 style="margin-bottom: 1rem;">Gamification: Save Food Challenge</h4>
+                <p style="color: #7f8c8d; margin-bottom: 1rem;">Track how many meals you've saved from waste this week</p>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="flex: 1;">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%; background-color: var(--secondary);"></div>
+                        </div>
+                    </div>
+                    <div style="font-weight: 600;">3/5 meals</div>
+                </div>
+                <p style="margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">Save 2 more meals this week to earn the "Food Saver" badge!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Tracking & Progress Section -->
+    <section id="tracking">
+        <h2 class="section-title">Daily Tracking & Progress</h2>
+        <p class="section-subtitle">Log your meals and monitor your nutrition and fitness journey</p>
+
+        <div class="tracking-tabs">
+            <div class="tracking-tab active" onclick="switchTab('meal-log')">Meal Log</div>
+            <div class="tracking-tab" onclick="switchTab('progress')">Progress Charts</div>
+            <div class="tracking-tab" onclick="switchTab('habits')">Habit Tracker</div>
+        </div>
+
+        <div class="tracking-content active" id="meal-log">
+            <div class="meal-log-form">
+                <h3 style="margin-bottom: 1.5rem;">Add a Meal</h3>
+                <div class="meal-type-selector">
+                    <button class="meal-type-btn active" data-meal="breakfast">Breakfast</button>
+                    <button class="meal-type-btn" data-meal="lunch">Lunch</button>
+                    <button class="meal-type-btn" data-meal="dinner">Dinner</button>
+                    <button class="meal-type-btn" data-meal="snack">Snack</button>
+                </div>
+
+                <div class="food-input-container">
+                    <input type="text" class="food-input" placeholder="Search for a food or scan barcode" id="meal-food-input">
+                    <div class="food-suggestions" id="meal-food-suggestions">
+                        <div class="food-suggestion-item">Oatmeal with Berries (1 bowl)</div>
+                        <div class="food-suggestion-item">Greek Yogurt (1 cup)</div>
+                        <div class="food-suggestion-item">Banana (1 medium)</div>
+                        <div class="food-suggestion-item">Whole Wheat Toast (2 slices)</div>
+                    </div>
+                </div>
+
+                <div class="nutrition-inputs">
+                    <div class="form-group">
+                        <label>Calories</label>
+                        <input type="number" class="form-control" placeholder="0" id="meal-calories">
+                    </div>
+                    <div class="form-group">
+                        <label>Protein (g)</label>
+                        <input type="number" class="form-control" placeholder="0" id="meal-protein">
+                    </div>
+                    <div class="form-group">
+                        <label>Carbs (g)</label>
+                        <input type="number" class="form-control" placeholder="0" id="meal-carbs">
+                    </div>
+                    <div class="form-group">
+                        <label>Fat (g)</label>
+                        <input type="number" class="form-control" placeholder="0" id="meal-fat">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="addMeal()">
+                    <i class="fas fa-plus"></i> Add Meal
+                </button>
+            </div>
+
+            <div style="background-color: var(--white); border-radius: 10px; padding: 2rem; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 1.5rem;">Today's Meals</h3>
+                <div style="display: grid; gap: 1rem;">
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <div style="font-weight: 600;">Breakfast</div>
+                            <div style="color: #7f8c8d;">420 cal</div>
+                        </div>
+                        <div style="color: #7f8c8d; font-size: 0.9rem;">Protein Pancakes with Berries</div>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.9rem;">
+                            <div>P: 32g</div>
+                            <div>C: 45g</div>
+                            <div>F: 12g</div>
+                        </div>
+                    </div>
+
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <div style="font-weight: 600;">Lunch</div>
+                            <div style="color: #7f8c8d;">380 cal</div>
+                        </div>
+                        <div style="color: #7f8c8d; font-size: 0.9rem;">Grilled Chicken Salad</div>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.9rem;">
+                            <div>P: 35g</div>
+                            <div>C: 18g</div>
+                            <div>F: 18g</div>
+                        </div>
+                    </div>
+
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <div style="font-weight: 600;">Snack</div>
+                            <div style="color: #7f8c8d;">180 cal</div>
+                        </div>
+                        <div style="color: #7f8c8d; font-size: 0.9rem;">Greek Yogurt with Honey</div>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.9rem;">
+                            <div>P: 20g</div>
+                            <div>C: 20g</div>
+                            <div>F: 2g</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tracking-content" id="progress">
+            <div class="progress-charts">
+                <div class="chart-container">
+                    <h3 class="chart-title">Daily Calories</h3>
+                    <canvas id="calories-chart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">Macro Breakdown</h3>
+                    <canvas id="macro-chart"></canvas>
+                </div>
+            </div>
+
+            <div style="background-color: var(--white); border-radius: 10px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Weekly Weight Change</h3>
+                <canvas id="weight-chart" style="height: 300px;"></canvas>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <div class="card-title">AI Suggestions</div>
+                    <div class="card-icon"><i class="fas fa-robot"></i></div>
+                </div>
+                <div style="padding: 1rem 0;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <i class="fas fa-arrow-up" style="color: var(--success); margin-right: 1rem;"></i>
+                        <div>Your protein intake has increased by 15% this week. Great job for muscle recovery!</div>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <i class="fas fa-arrow-down" style="color: var(--warning); margin-right: 1rem;"></i>
+                        <div>Your calorie intake was below goal on 3 days this week. Consider adding healthy snacks.</div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-balance-scale" style="color: var(--info); margin-right: 1rem;"></i>
+                        <div>Your carb-to-protein ratio is optimal for your fitness goals. Keep it up!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tracking-content" id="habits">
+            <div class="habit-tracker">
+                <h3 style="margin-bottom: 1rem;">Healthy Eating Streak</h3>
+                <p style="color: #7f8c8d; margin-bottom: 1.5rem;">Track your daily healthy eating habits</p>
+
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 700;">7 days</div>
+                        <div style="color: #7f8c8d;">Current streak</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 700;">14 days</div>
+                        <div style="color: #7f8c8d;">Longest streak</div>
+                    </div>
+                </div>
+
+                <div class="habit-grid">
+                    <div class="habit-day">Mon</div>
+                    <div class="habit-day completed">Tue</div>
+                    <div class="habit-day completed">Wed</div>
+                    <div class="habit-day completed">Thu</div>
+                    <div class="habit-day completed">Fri</div>
+                    <div class="habit-day completed">Sat</div>
+                    <div class="habit-day today">Sun</div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">Daily Habits</h4>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="checkbox" id="habit-water" checked>
+                            <label for="habit-water" style="flex: 1;">Drink 8 glasses of water</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="checkbox" id="habit-veggies" checked>
+                            <label for="habit-veggies" style="flex: 1;">Eat 5 servings of fruits/vegetables</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="checkbox" id="habit-protein">
+                            <label for="habit-protein" style="flex: 1;">Meet protein goal</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="checkbox" id="habit-sugar" checked>
+                            <label for="habit-sugar" style="flex: 1;">Limit added sugar to <25g</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="checkbox" id="habit-processed">
+                            <label for="habit-processed" style="flex: 1;">Avoid processed foods</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; background-color: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+                    <h4 style="margin-bottom: 1rem;">Achievements</h4>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div style="text-align: center;">
+                            <div style="width: 60px; height: 60px; background-color: var(--primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div style="font-size: 0.9rem;">7-Day Streak</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 60px; height: 60px; background-color: var(--secondary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <div style="font-size: 0.9rem;">Fruit Lover</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 60px; height: 60px; background-color: var(--info); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div style="font-size: 0.9rem;">Hydration Hero</div>
+                        </div>
+                        <div style="text-align: center; opacity: 0.5;">
+                            <div style="width: 60px; height: 60px; background-color: #ddd; color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div style="font-size: 0.9rem;">30-Day Master</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Special Content Section -->
+    <section id="community">
+        <h2 class="section-title">Community & Special Content</h2>
+        <p class="section-subtitle">Connect with others and access specialized content for your needs</p>
+
+        <div class="community-tabs">
+            <div class="community-tab active" onclick="switchCommunityTab('forum')">Forum</div>
+            <div class="community-tab" onclick="switchCommunityTab('gym')">Gym Freaks</div>
+            <div class="community-tab" onclick="switchCommunityTab('health')">Health Freaks</div>
+            <div class="community-tab" onclick="switchCommunityTab('challenges')">Challenges</div>
+            <div class="community-tab" onclick="switchCommunityTab('stories')">Success Stories</div>
+        </div>
+
+        <div class="community-content active" id="forum">
+            <div class="forum-posts">
+                <div class="forum-post">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="post-avatar">
+                        <div class="post-info">
+                            <div class="post-author">Alex Johnson</div>
+                            <div class="post-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <h3 class="post-title">Best post-workout meals for muscle recovery?</h3>
+                    <p class="post-content">I've been hitting the gym hard lately and want to optimize my recovery. What are your go-to post-workout meals? I'm looking for something high in protein but not too heavy.</p>
+                    <div class="post-actions">
+                        <div class="post-action">
+                            <i class="fas fa-thumbs-up"></i> 24
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-comment"></i> 12
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-share"></i> Share
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forum-post">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="post-avatar">
+                        <div class="post-info">
+                            <div class="post-author">Sarah Miller</div>
+                            <div class="post-time">5 hours ago</div>
+                        </div>
+                    </div>
+                    <h3 class="post-title">Meal prep ideas for busy professionals</h3>
+                    <p class="post-content">As a busy professional, I struggle to find time to cook healthy meals during the week. Looking for meal prep ideas that are nutritious, easy to make, and can last several days in the fridge.</p>
+                    <div class="post-actions">
+                        <div class="post-action">
+                            <i class="fas fa-thumbs-up"></i> 18
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-comment"></i> 8
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-share"></i> Share
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forum-post">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="User" class="post-avatar">
+                        <div class="post-info">
+                            <div class="post-author">Mike Chen</div>
+                            <div class="post-time">1 day ago</div>
+                        </div>
+                    </div>
+                    <h3 class="post-title">How to reduce food waste in a single-person household?</h3>
+                    <p class="post-content">Living alone, I find it challenging to buy groceries without ending up with food waste. Fresh produce often goes bad before I can use it all. Any tips for reducing waste as a single person?</p>
+                    <div class="post-actions">
+                        <div class="post-action">
+                            <i class="fas fa-thumbs-up"></i> 32
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-comment"></i> 15
+                        </div>
+                        <div class="post-action">
+                            <i class="fas fa-share"></i> Share
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="community-content" id="gym">
+            <div style="background-color: var(--white); border-radius: 10px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">High-Protein Meal Plans</h3>
+                <p style="color: #7f8c8d; margin-bottom: 1.5rem;">Optimized for muscle growth and recovery</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Bulking Plan (3,500 cal)</h4>
+                        <div style="margin-bottom: 0.5rem;"><strong>Protein:</strong> 180g</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Carbs:</strong> 420g</div>
+                        <div style="margin-bottom: 1rem;"><strong>Fat:</strong> 120g</div>
+                        <button class="btn btn-primary" style="width: 100%;">View Plan</button>
+                    </div>
+
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Cutting Plan (2,200 cal)</h4>
+                        <div style="margin-bottom: 0.5rem;"><strong>Protein:</strong> 160g</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Carbs:</strong> 180g</div>
+                        <div style="margin-bottom: 1rem;"><strong>Fat:</strong> 80g</div>
+                        <button class="btn btn-primary" style="width: 100%;">View Plan</button>
+                    </div>
+
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Maintenance Plan (2,800 cal)</h4>
+                        <div style="margin-bottom: 0.5rem;"><strong>Protein:</strong> 140g</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Carbs:</strong> 350g</div>
+                        <div style="margin-bottom: 1rem;"><strong>Fat:</strong> 95g</div>
+                        <button class="btn btn-primary" style="width: 100%;">View Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background-color: var(--white); border-radius: 10px; padding: 2rem; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 1.5rem;">Pre & Post Workout Nutrition</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">Pre-Workout (30-60 min before)</h4>
+                        <ul style="list-style: none; margin-bottom: 1.5rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Banana with Almond Butter</strong> - 300 cal, 8g protein, 40g carbs, 12g fat
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Oatmeal with Protein Powder</strong> - 350 cal, 25g protein, 45g carbs, 8g fat
+                            </li>
+                            <li style="padding: 0.5rem 0;">
+                                <strong>Greek Yogurt with Berries</strong> - 200 cal, 20g protein, 25g carbs, 2g fat
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--secondary);">Post-Workout (Within 30-45 min)</h4>
+                        <ul style="list-style: none; margin-bottom: 1.5rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Protein Shake with Banana</strong> - 320 cal, 30g protein, 40g carbs, 5g fat
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Grilled Chicken & Sweet Potato</strong> - 400 cal, 35g protein, 45g carbs, 8g fat
+                            </li>
+                            <li style="padding: 0.5rem 0;">
+                                <strong>Egg Whites & Whole Grain Toast</strong> - 280 cal, 25g protein, 30g carbs, 6g fat
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+                    <h4 style="margin-bottom: 1rem;">Supplement Guide</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div>
+                            <strong>Whey Protein</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">20-30g post-workout for muscle recovery</p>
+                        </div>
+                        <div>
+                            <strong>Creatine</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">5g daily for strength and power</p>
+                        </div>
+                        <div>
+                            <strong>BCAAs</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">5-10g during workout for endurance</p>
+                        </div>
+                        <div>
+                            <strong>Beta-Alanine</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">3-5g pre-workout for performance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="community-content" id="health">
+            <div style="background-color: var(--white); border-radius: 10px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Balanced Diet Plans</h3>
+                <p style="color: #7f8c8d; margin-bottom: 1.5rem;">Nutritionally complete plans for overall health</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Mediterranean Diet</h4>
+                        <div style="margin-bottom: 0.5rem;"><strong>Calories:</strong> 2,000</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Focus:</strong> Heart health</div>
+                        <div style="margin-bottom: 1rem;"><strong>Key foods:</strong> Fish, olive oil, nuts, vegetables</div>
+                        <button class="btn btn-primary" style="width: 100%;">View Plan</button>
+                    </div>
+
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Plant-Based Diet</h4>
+                        <div style="margin-bottom: 0.5rem;"><strong>Calories:</strong> 1,900</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Focus:</strong> Sustainability</div>
+                        <div style="margin-bottom: 1rem;"><strong>Key foods:</strong> Legumes, whole grains, vegetables</div>
+                        <button class="btn btn-primary" style="width: 100%;">View Plan</button>
+                    </div>
+
+                    <div style="border: 1px solid #ecf0f1; border-radius: 10px; padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">DASH Diet</h4>
+                        <div style="margin-bottom: 0.5rem;"><strong>Calories:</strong> 2,100</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Focus:</strong> Blood pressure</div>
+                        <div style="margin-bottom: 1rem;"><strong>Key foods:</strong> Low sodium, fruits, vegetables, lean protein</div>
+                        <button class="btn btn-primary" style="width: 100%;">View Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background-color: var(--white); border-radius: 10px; padding: 2rem; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 1.5rem;">Mindful Eating & Meditation</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">Mindful Eating Practices</h4>
+                        <ul style="list-style: none; margin-bottom: 1.5rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Eat slowly</strong> - Take at least 20 minutes for each meal
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Eliminate distractions</strong> - No screens while eating
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Engage all senses</strong> - Notice colors, smells, textures, flavors
+                            </li>
+                            <li style="padding: 0.5rem 0;">
+                                <strong>Listen to hunger cues</strong> - Eat when hungry, stop when satisfied
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--secondary);">Meditation Techniques</h4>
+                        <ul style="list-style: none; margin-bottom: 1.5rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Body scan</strong> - 10-minute practice before meals
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Breathing exercises</strong> - 5 deep breaths before eating
+                            </li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;">
+                                <strong>Gratitude practice</strong> - Reflect on food sources
+                            </li>
+                            <li style="padding: 0.5rem 0;">
+                                <strong>Mindful walking</strong> - 10-minute walk after meals
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+                    <h4 style="margin-bottom: 1rem;">Stress-Reducing Foods</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div>
+                            <strong>Dark Chocolate</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">Contains magnesium to reduce stress hormones</p>
+                        </div>
+                        <div>
+                            <strong>Avocados</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">Rich in B vitamins for stress relief</p>
+                        </div>
+                        <div>
+                            <strong>Blueberries</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">Antioxidants combat stress-related damage</p>
+                        </div>
+                        <div>
+                            <strong>Green Tea</strong>
+                            <p style="color: #7f8c8d; font-size: 0.9rem;">L-theanine promotes relaxation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="community-content" id="challenges">
+            <div class="challenges">
+                <div class="challenge-card">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="No Sugar Challenge" class="challenge-img">
+                    <div class="challenge-content">
+                        <h3 class="challenge-title">30-Day No Sugar Challenge</h3>
+                        <p class="challenge-description">Eliminate added sugars from your diet for 30 days to reset your palate and improve health.</p>
+                        <div class="challenge-progress">
+                            <div class="challenge-progress-bar">
+                                <div class="challenge-progress-value" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div class="challenge-stats">
+                            <div>12/30 days</div>
+                            <div>1,245 participants</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Join Challenge</button>
+                    </div>
+                </div>
+
+                <div class="challenge-card">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Veggie Challenge" class="challenge-img">
+                    <div class="challenge-content">
+                        <h3 class="challenge-title">21-Day Veggie Challenge</h3>
+                        <p class="challenge-description">Eat at least 5 servings of vegetables every day for 21 days to boost nutrient intake.</p>
+                        <div class="challenge-progress">
+                            <div class="challenge-progress-bar">
+                                <div class="challenge-progress-value" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="challenge-stats">
+                            <div>14/21 days</div>
+                            <div>892 participants</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Join Challenge</button>
+                    </div>
+                </div>
+
+                <div class="challenge-card">
+                    <img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Hydration Challenge" class="challenge-img">
+                    <div class="challenge-content">
+                        <h3 class="challenge-title">14-Day Hydration Challenge</h3>
+                        <p class="challenge-description">Drink at least 8 glasses of water daily for two weeks to improve hydration and energy.</p>
+                        <div class="challenge-progress">
+                            <div class="challenge-progress-bar">
+                                <div class="challenge-progress-value" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="challenge-stats">
+                            <div>12/14 days</div>
+                            <div>1,567 participants</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Join Challenge</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="community-content" id="stories">
+            <div class="success-stories">
+                <div class="story-card">
+                    <div class="story-header">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Success Story" class="story-img">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="User" class="story-avatar">
+                    </div>
+                    <div class="story-content">
+                        <h4 class="story-name">James Wilson</h4>
+                        <div class="story-result">Lost 40 lbs in 6 months</div>
+                        <p class="story-quote">FoodieGuide completely transformed my relationship with food. The meal planning feature helped me stay on track, and the community support kept me motivated when I wanted to give up.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-header">
+                        <img src="https://images.unsplash.com/photo-1548690312-e3b504d8c8bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Success Story" class="story-img">
+                        <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="User" class="story-avatar">
+                    </div>
+                    <div class="story-content">
+                        <h4 class="story-name">Emily Rodriguez</h4>
+                        <div class="story-result">Gained 15 lbs of muscle in 4 months</div>
+                        <p class="story-quote">As someone who struggled to eat enough to support my fitness goals, FoodieGuide's high-protein meal plans and tracking features were game-changers. I finally achieved the physique I've always wanted.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-header">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Success Story" class="story-img">
+                        <img src="https://randomuser.me/api/portraits/men/29.jpg" alt="User" class="story-avatar">
+                    </div>
+                    <div class="story-content">
+                        <h4 class="story-name">Michael Chen</h4>
+                        <div class="story-result">Improved energy and digestion</div>
+                        <p class="story-quote">I wasn't looking to lose weight, but I wanted to feel better. FoodieGuide helped me identify food intolerances and create a balanced diet that eliminated my digestive issues and boosted my energy levels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us + Contact Section -->
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <p class="section-subtitle">Our mission and team</p>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Helping People Build Healthy Habits Through Smart Food Tech</h2>
+                <p>FoodieGuide was founded with a simple mission: to make healthy eating accessible, enjoyable, and sustainable for everyone. We believe that nutrition shouldn't be complicated or restrictive, but rather an empowering journey towards better
+                    health.</p>
+                <p>Our team of nutritionists, fitness experts, and tech enthusiasts came together to create a platform that combines scientific knowledge with user-friendly design. We're passionate about helping people achieve their health goals, whether
+                    that's losing weight, building muscle, or simply developing a healthier relationship with food.</p>
+                <p>Join thousands of users who have transformed their lives with FoodieGuide. Your journey to better health starts here.</p>
+                <button class="btn btn-primary">Learn More About Our Mission</button>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Team working">
+            </div>
+        </div>
+
+        <div class="team">
+            <h3 style="margin-bottom: 2rem;">Our Team</h3>
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Team Member" class="member-avatar">
+                    <h4 class="member-name">Sarah Johnson</h4>
+                    <div class="member-position">CEO & Founder</div>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member" class="member-avatar">
+                    <h4 class="member-name">Michael Chen</h4>
+                    <div class="member-position">Head of Nutrition</div>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member" class="member-avatar">
+                    <h4 class="member-name">Emily Rodriguez</h4>
+                    <div class="member-position">Lead Developer</div>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Team Member" class="member-avatar">
+                    <h4 class="member-name">David Wilson</h4>
+                    <div class="member-position">Fitness Director</div>
+                    <div class="member-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3 style="margin-bottom: 1.5rem;">Contact Us</h3>
+            <p style="color: #7f8c8d; margin-bottom: 1.5rem;">Have questions or feedback? We'd love to hear from you!</p>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="Your email">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" class="form-control" placeholder="Subject">
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea class="form-textarea" placeholder="Your message"></textarea>
+            </div>
+
+            <button class="btn btn-primary">Send Message</button>
+        </div>
+
+        <div class="faqs">
+            <h3 style="margin-bottom: 2rem;">Frequently Asked Questions</h3>
+            <div class="faq-items">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        How accurate is the nutritional information?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Our nutritional information is sourced from USDA databases and regularly updated by our team of nutritionists. While we strive for accuracy, variations can occur based on specific brands and preparation methods.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Can I use FoodieGuide if I have dietary restrictions?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! FoodieGuide offers customizable meal plans for various dietary needs including vegetarian, vegan, gluten-free, dairy-free, keto, paleo, and more. You can set your preferences in your profile.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Is my data secure and private?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we take data privacy seriously. All your personal information is encrypted and stored securely. We never share your data with third parties without your explicit consent.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        How does the AI assistant work?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Our AI assistant analyzes your food logs, goals, and preferences to provide personalized recommendations. It learns from your patterns and offers suggestions to help you stay on track with your health goals.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Can I sync FoodieGuide with my fitness tracker?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, FoodieGuide integrates with popular fitness trackers including Fitbit, Apple Health, Google Fit, and Garmin. This allows for a more comprehensive view of your health and fitness journey.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;">Login to FoodieGuide</h2>
+            <form>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="Your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" placeholder="Your password">
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <div>
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Remember me</label>
+                    </div>
+                    <a href="#" style="color: var(--primary);">Forgot password?</a>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">Login</button>
+            </form>
+            <div class="social-login">
+                <button class="btn btn-google">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="btn btn-facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+            </div>
+            <div class="form-switch">
+                Don't have an account? <a href="#" onclick="switchModal('login-modal', 'signup-modal')">Sign Up</a>
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button class="btn btn-secondary" onclick="guestLogin()">Continue as Guest</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('signup-modal')">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;">Create Your FoodieGuide Account</h2>
+            <form>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="Your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" placeholder="Create a password">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" class="form-control" placeholder="Your age">
+                    </div>
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <select class="form-control">
+                            <option>Sedentary</option>
+                            <option>Lightly Active</option>
+                            <option>Moderately Active</option>
+                            <option>Very Active</option>
+                            <option>Extremely Active</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Goals</label>
+                    <select class="form-control">
+                        <option>Lose Weight</option>
+                        <option>Gain Muscle</option>
+                        <option>Maintain Weight</option>
+                        <option>Improve Overall Health</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">Sign Up</button>
+            </form>
+            <div class="social-login">
+                <button class="btn btn-google">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="btn btn-facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+            </div>
+            <div class="form-switch">
+                Already have an account? <a href="#" onclick="switchModal('signup-modal', 'login-modal')">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <button class="ai-toggle" onclick="toggleAIChat()">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="ai-chat" id="ai-chat">
+            <div class="ai-header">
+                <div class="ai-title">
+                    <i class="fas fa-robot"></i> FoodieGuide AI
+                </div>
+                <button class="ai-close" onclick="toggleAIChat()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-messages" id="ai-messages">
+                <div class="ai-message bot">
+                    Hi there! I'm your FoodieGuide AI assistant. How can I help you with your nutrition goals today?
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <input type="text" class="ai-input" placeholder="Type your message..." id="ai-input">
+                <button class="ai-send" onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title">Success</div>
+            <div class="notification-message">Your action was completed successfully!</div>
+        </div>
+        <button class="notification-close" onclick="hideNotification()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // Sample food database
+        const foodDatabase = {
+            "apple": {
+                name: "Apple (medium)",
+                calories: 95,
+                protein: 0.5,
+                carbs: 25,
+                fat: 0.3
+            },
+            "banana": {
+                name: "Banana (medium)",
+                calories: 105,
+                protein: 1.3,
+                carbs: 27,
+                fat: 0.4
+            },
+            "chicken breast": {
+                name: "Chicken Breast (100g)",
+                calories: 165,
+                protein: 31,
+                carbs: 0,
+                fat: 3.6
+            },
+            "rice": {
+                name: "White Rice (1 cup cooked)",
+                calories: 206,
+                protein: 4.3,
+                carbs: 45,
+                fat: 0.4
+            },
+            "eggs": {
+                name: "Eggs (2 large)",
+                calories: 155,
+                protein: 12.6,
+                carbs: 1.1,
+                fat: 10.6
+            },
+            "broccoli": {
+                name: "Broccoli (1 cup)",
+                calories: 55,
+                protein: 3.7,
+                carbs: 11,
+                fat: 0.6
+            },
+            "salmon": {
+                name: "Salmon (100g)",
+                calories: 208,
+                protein: 22,
+                carbs: 0,
+                fat: 13
+            },
+            "avocado": {
+                name: "Avocado (1/2 medium)",
+                calories: 160,
+                protein: 2,
+                carbs: 9,
+                fat: 15
+            },
+            "greek yogurt": {
+                name: "Greek Yogurt (1 cup)",
+                calories: 130,
+                protein: 24,
+                carbs: 7,
+                fat: 0
+            },
+            "oatmeal": {
+                name: "Oatmeal (1 cup cooked)",
+                calories: 158,
+                protein: 6,
+                carbs: 28,
+                fat: 3.2
+            },
+            "almonds": {
+                name: "Almonds (1 oz)",
+                calories: 164,
+                protein: 6,
+                carbs: 6,
+                fat: 14
+            },
+            "spinach": {
+                name: "Spinach (1 cup)",
+                calories: 7,
+                protein: 0.9,
+                carbs: 1.1,
+                fat: 0.1
+            },
+            "sweet potato": {
+                name: "Sweet Potato (1 medium)",
+                calories: 103,
+                protein: 2.3,
+                carbs: 24,
+                fat: 0.1
+            },
+            "quinoa": {
+                name: "Quinoa (1 cup cooked)",
+                calories: 222,
+                protein: 8,
+                carbs: 39,
+                fat: 3.6
+            },
+            "tuna": {
+                name: "Tuna (100g)",
+                calories: 144,
+                protein: 30,
+                carbs: 0,
+                fat: 1.3
+            }
+        };
+
+        // AI responses
+        const aiResponses = [
+            "Based on your goals, I recommend increasing your protein intake by 10-15g per day. Try adding Greek yogurt or chicken breast to your meals.",
+            "Your calorie intake has been consistent this week. Great job staying on track with your goals!",
+            "I noticed you haven't logged any vegetables today. Consider adding a salad or steamed veggies to your dinner for extra nutrients.",
+            "Your water intake looks good! Staying hydrated is essential for optimal metabolism and energy levels.",
+            "For your workout tomorrow, I suggest having a banana with almond butter 30 minutes before for sustained energy.",
+            "Your fiber intake has been below the recommended 25g per day. Try adding more whole grains, fruits, and vegetables to your meals.",
+            "Your sleep patterns affect your nutrition. Aim for 7-9 hours of quality sleep to support your health goals.",
+            "I see you've been hitting your protein goals consistently. This is great for muscle recovery and satiety!",
+            "Consider meal prepping on Sundays to ensure you have healthy options available throughout the week.",
+            "Your sodium intake has been slightly high. Try reducing processed foods and using herbs and spices for flavor instead."
+        ];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup event listeners
+            setupEventListeners();
+
+            // Initialize charts
+            initializeCharts();
+
+            // Animate elements on scroll
+            animateOnScroll();
+        });
+
+        function setupEventListeners() {
+            // Navigation smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Meal type selector
+            document.querySelectorAll('.meal-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.meal-type-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Food input autocomplete
+            const foodInput = document.getElementById('meal-food-input');
+            const foodSuggestions = document.getElementById('meal-food-suggestions');
+
+            foodInput.addEventListener('input', function() {
+                const value = this.value.toLowerCase();
+                if (value.length > 0) {
+                    const matches = Object.keys(foodDatabase).filter(food =>
+                        food.includes(value)
+                    );
+
+                    if (matches.length > 0) {
+                        foodSuggestions.innerHTML = '';
+                        matches.slice(0, 4).forEach(match => {
+                            const item = document.createElement('div');
+                            item.className = 'food-suggestion-item';
+                            item.textContent = foodDatabase[match].name;
+                            item.addEventListener('click', function() {
+                                foodInput.value = foodDatabase[match].name;
+                                document.getElementById('meal-calories').value = foodDatabase[match].calories;
+                                document.getElementById('meal-protein').value = foodDatabase[match].protein;
+                                document.getElementById('meal-carbs').value = foodDatabase[match].carbs;
+                                document.getElementById('meal-fat').value = foodDatabase[match].fat;
+                                foodSuggestions.style.display = 'none';
+                            });
+                            foodSuggestions.appendChild(item);
+                        });
+                        foodSuggestions.style.display = 'block';
+                    } else {
+                        foodSuggestions.style.display = 'none';
+                    }
+                } else {
+                    foodSuggestions.style.display = 'none';
+                }
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!foodInput.contains(e.target) && !foodSuggestions.contains(e.target)) {
+                    foodSuggestions.style.display = 'none';
+                }
+            });
+
+            // AI input enter key
+            document.getElementById('ai-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendAIMessage();
+                }
+            });
+
+            // Food search enter key
+            document.getElementById('food-search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchFood();
+                }
+            });
+        }
+
+        function initializeCharts() {
+            // This would typically use a charting library like Chart.js
+            // For this demo, we'll just create placeholder elements
+
+            // Calories Chart
+            const caloriesChart = document.getElementById('calories-chart');
+            if (caloriesChart) {
+                caloriesChart.innerHTML = `
+                    <div style="display: flex; align-items: flex-end; height: 200px; gap: 10px; padding: 0 10px;">
+                        <div style="flex: 1; background-color: var(--primary); height: 70%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 85%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 60%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 90%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 75%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 95%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 80%; border-radius: 5px 5px 0 0;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 0 10px; margin-top: 5px;">
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
+                    </div>
+                `;
+            }
+
+            // Macro Chart
+            const macroChart = document.getElementById('macro-chart');
+            if (macroChart) {
+                macroChart.innerHTML = `
+                    <div style="display: flex; height: 200px; align-items: center; justify-content: center;">
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(
+                            var(--primary) 0% 45%, 
+                            var(--secondary) 45% 75%, 
+                            var(--info) 75% 100%
+                        ); position: relative;">
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                                        width: 100px; height: 100px; background-color: white; border-radius: 50%; 
+                                        display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <div style="font-weight: 600;">Macros</div>
+                                <div style="font-size: 0.8rem; color: #7f8c8d;">Today</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background-color: var(--primary); border-radius: 50%;"></div>
+                            <div>Protein 45%</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background-color: var(--secondary); border-radius: 50%;"></div>
+                            <div>Carbs 30%</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background-color: var(--info); border-radius: 50%;"></div>
+                            <div>Fat 25%</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Weight Chart
+            const weightChart = document.getElementById('weight-chart');
+            if (weightChart) {
+                weightChart.innerHTML = `
+                    <div style="display: flex; align-items: flex-end; height: 200px; gap: 10px; padding: 0 10px;">
+                        <div style="flex: 1; background-color: var(--primary); height: 70%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 75%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 65%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 60%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 55%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 50%; border-radius: 5px 5px 0 0;"></div>
+                        <div style="flex: 1; background-color: var(--primary); height: 45%; border-radius: 5px 5px 0 0;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 0 10px; margin-top: 5px;">
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
+                    </div>
+                `;
+            }
+        }
+
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.dashboard-card, .meal-card, .nutrition-card, .waste-tip-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            elements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchModal(fromModal, toModal) {
+            closeModal(fromModal);
+            openModal(toModal);
+        }
+
+        function guestLogin() {
+            closeModal('login-modal');
+            showNotification('success', 'Welcome, Guest!', 'You are now exploring FoodieGuide as a guest.');
+        }
+
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tracking-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tracking-tab').forEach(tabBtn => {
+                tabBtn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        function switchCommunityTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.community-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.community-tab').forEach(tabBtn => {
+                tabBtn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+
+        function searchFood() {
+            const searchInput = document.getElementById('food-search-input');
+            const foodResults = document.getElementById('food-results');
+            const searchTerm = searchInput.value.toLowerCase();
+
+            if (searchTerm.length > 0) {
+                const matches = Object.keys(foodDatabase).filter(food =>
+                    food.includes(searchTerm)
+                );
+
+                if (matches.length > 0) {
+                    foodResults.innerHTML = '';
+                    matches.slice(0, 5).forEach(match => {
+                        const food = foodDatabase[match];
+                        const item = document.createElement('div');
+                        item.className = 'food-result-item';
+                        item.innerHTML = `
+                            <div>
+                                <div class="food-name">${food.name}</div>
+                                <div class="food-nutrition">${food.calories} calories, ${food.protein}g protein, ${food.carbs}g carbs, ${food.fat}g fat</div>
+                            </div>
+                        `;
+                        foodResults.appendChild(item);
+                    });
+                    foodResults.style.display = 'block';
+                } else {
+                    foodResults.innerHTML = '<div class="food-result-item">No results found. Try a different search term.</div>';
+                    foodResults.style.display = 'block';
+                }
+            } else {
+                foodResults.style.display = 'none';
+            }
+        }
+
+        function addMeal() {
+            const mealType = document.querySelector('.meal-type-btn.active').dataset.meal;
+            const foodInput = document.getElementById('meal-food-input').value;
+            const calories = document.getElementById('meal-calories').value;
+            const protein = document.getElementById('meal-protein').value;
+            const carbs = document.getElementById('meal-carbs').value;
+            const fat = document.getElementById('meal-fat').value;
+
+            if (foodInput && calories && protein && carbs && fat) {
+                // Reset form
+                document.getElementById('meal-food-input').value = '';
+                document.getElementById('meal-calories').value = '';
+                document.getElementById('meal-protein').value = '';
+                document.getElementById('meal-carbs').value = '';
+                document.getElementById('meal-fat').value = '';
+
+                // Show notification
+                showNotification('success', 'Meal Added!', `${foodInput} has been added to your ${mealType}.`);
+
+                // Update dashboard (in a real app, this would update the backend)
+                updateDashboard(calories, protein, carbs, fat);
+            } else {
+                showNotification('error', 'Missing Information', 'Please fill in all fields to add a meal.');
+            }
+        }
+
+        function updateDashboard(calories, protein, carbs, fat) {
+            // This would typically update the dashboard with new values
+            // For this demo, we'll just show a notification
+            console.log(`Updating dashboard with: ${calories} cal, ${protein}g protein, ${carbs}g carbs, ${fat}g fat`);
+        }
+
+        function addExpiryItem() {
+            const itemName = document.getElementById('expiry-item').value;
+            const expiryDate = document.getElementById('expiry-date').value;
+
+            if (itemName && expiryDate) {
+                const expiryList = document.getElementById('expiry-list');
+                const today = new Date();
+                const expiry = new Date(expiryDate);
+                const diffTime = expiry - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                const item = document.createElement('div');
+                item.className = 'expiry-item';
+
+                if (diffDays < 0) {
+                    item.classList.add('expired');
+                } else if (diffDays <= 3) {
+                    item.classList.add('expiring-soon');
+                }
+
+                item.innerHTML = `
+                    <div class="expiry-days">${diffDays}</div>
+                    <div class="expiry-item-name">${itemName}</div>
+                    <div class="expiry-date">Expires: ${expiry.toLocaleDateString()}</div>
+                `;
+
+                expiryList.prepend(item);
+
+                // Reset form
+                document.getElementById('expiry-item').value = '';
+                document.getElementById('expiry-date').value = '';
+
+                // Show notification
+                showNotification('success', 'Item Added!', `${itemName} has been added to your expiry tracker.`);
+            } else {
+                showNotification('error', 'Missing Information', 'Please enter both item name and expiry date.');
+            }
+        }
+
+        function toggleAIChat() {
+            const aiChat = document.getElementById('ai-chat');
+            aiChat.classList.toggle('active');
+        }
+
+        function sendAIMessage() {
+            const aiInput = document.getElementById('ai-input');
+            const aiMessages = document.getElementById('ai-messages');
+            const message = aiInput.value.trim();
+
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'ai-message user';
+                userMessage.textContent = message;
+                aiMessages.appendChild(userMessage);
+
+                // Clear input
+                aiInput.value = '';
+
+                // Scroll to bottom
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+
+                // Simulate AI response after a delay
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'ai-message bot';
+
+                    // Get a random response
+                    const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                    botMessage.textContent = randomResponse;
+
+                    aiMessages.appendChild(botMessage);
+                    aiMessages.scrollTop = aiMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function showNotification(type, title, message) {
+            const notification = document.getElementById('notification');
+            const notificationTitle = notification.querySelector('.notification-title');
+            const notificationMessage = notification.querySelector('.notification-message');
+            const notificationIcon = notification.querySelector('.notification-icon i');
+
+            // Set notification content
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+
+            // Set notification type
+            notification.className = 'notification';
+            notification.classList.add(type);
+
+            // Set icon based on type
+            switch (type) {
+                case 'success':
+                    notificationIcon.className = 'fas fa-check-circle';
+                    break;
+                case 'error':
+                    notificationIcon.className = 'fas fa-exclamation-circle';
+                    break;
+                case 'warning':
+                    notificationIcon.className = 'fas fa-exclamation-triangle';
+                    break;
+                case 'info':
+                    notificationIcon.className = 'fas fa-info-circle';
+                    break;
+            }
+
+            // Show notification
+            notification.classList.add('show');
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('show');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+
+</html>
